@@ -4,6 +4,11 @@ A lightweight custom node for ComfyUI that visualizes audio waveforms in a DAW-s
 
 ComfyUI上で音声波形をDAW風（タイムラインルーラー・音量目盛り・ステレオL/R分離表示）で画像出力する軽量カスタムノードです。エンコード前の `AUDIO` 入力だけでなく、VideoHelperSuite (`Video Combine`) から出力された実動画ファイル (`VHS_FILENAMES`) からの音声抽出にも対応しており、PCM / AAC 変換後の実尺や末尾の無音パディングをキャンバス上で直接確認できます。
 
+<img width="2908" height="724" alt="スクリーンショット 2026-11-29 12 03 51" src="https://github.com/user-attachments/assets/e6f7b5f7-3e22-4786-a29a-4621c63a9e84" />
+
+<img width="2868" height="892" alt="スクリーンショット 2026-11-29 12 00 54" src="https://github.com/user-attachments/assets/ccd68258-6a11-42df-8efa-76da12796cbc" />
+
+
 ---
 
 ## Features / 主な機能
