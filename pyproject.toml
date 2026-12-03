@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-audio-daw-view"
+description = "A DAW-style audio waveform viewer node for ComfyUI."
+version = "1.0.0"
+license = { file = "LICENSE" }
+# もし外部ライブラリ（numpyやsoundfileなど）に依存している場合は記載（なければ空配列 [] のままでOK）
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/trancesupura/comfyui-audio-daw-view"
+
+[tool.comfy]
+# 次の手順で作成する Comfy Registry の Publisher ID を入力します
+PublisherId = "trance-supura"
+DisplayName = "ComfyUI Audio DAW View"
