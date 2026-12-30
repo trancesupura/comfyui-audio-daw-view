@@ -2,7 +2,7 @@
 name = "comfyui-audio-daw-view"
 description = "A DAW-style audio waveform viewer node for ComfyUI."
 version = "1.0.1"
-license = { file = "LICENSE" }
+license = { text = "MIT" }
 # もし外部ライブラリ（numpyやsoundfileなど）に依存している場合は記載（なければ空配列 [] のままでOK）
 dependencies = []
 
