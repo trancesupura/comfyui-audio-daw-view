@@ -4,6 +4,8 @@ import subprocess
 import torch
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import folder_paths
+
 
 class AudioDawWaveform:
     @classmethod
@@ -24,6 +26,43 @@ class AudioDawWaveform:
     FUNCTION = "generate_waveform"
     CATEGORY = "audio/visualization"
 
+    def _get_allowed_dirs(self):
+        dirs = []
+        for fn in (
+            getattr(folder_paths, "get_output_directory", None),
+            getattr(folder_paths, "get_input_directory", None),
+            getattr(folder_paths, "get_temp_directory", None),
+        ):
+            if callable(fn):
+                try:
+                    p = fn()
+                    if p:
+                        dirs.append(os.path.realpath(p))
+                except Exception:
+                    pass
+        return dirs
+
+    def _validate_video_path(self, video_path):
+        if not video_path or not isinstance(video_path, str):
+            raise ValueError("Invalid video path.")
+        real_path = os.path.realpath(video_path)
+        allowed_dirs = self._get_allowed_dirs()
+        is_allowed = False
+        for base_dir in allowed_dirs:
+            try:
+                if os.path.commonpath([real_path, base_dir]) == base_dir:
+                    is_allowed = True
+                    break
+            except ValueError:
+                continue
+        if not is_allowed:
+            raise ValueError(
+                f"Access denied: video file must be inside ComfyUI's input, output, or temp directory ({real_path})"
+            )
+        if not os.path.isfile(real_path):
+            raise FileNotFoundError(f"動画ファイルが見つかりません: {real_path}")
+        return real_path
+
     def _get_ffmpeg_path(self):
         # 1. 環境変数やVHSのパス、システムのPATHから検索
         for key in ["VHS_FORCE_FFMPEG_PATH", "FFMPEG_PATH"]:
@@ -42,11 +81,10 @@ class AudioDawWaveform:
         return "ffmpeg"
 
     def _load_audio_from_video(self, video_path):
-        if not os.path.isfile(video_path):
-            raise FileNotFoundError(f"動画ファイルが見つかりません: {video_path}")
+        safe_path = self._validate_video_path(video_path)
         ffmpeg_exe = self._get_ffmpeg_path()
         cmd = [
-            ffmpeg_exe, "-v", "error", "-i", video_path,
+            ffmpeg_exe, "-v", "error", "-i", safe_path,
             "-f", "f32le", "-acodec", "pcm_f32le", "-ac", "2", "-ar", "48000", "-"
         ]
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
